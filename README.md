@@ -12,6 +12,7 @@ The thesis tests whether a fraud-label constraint improves a dual-task GraphSAGE
 | `notebook/elliptic-aml-dual-task-gnn.ipynb` | The single notebook that produces every number, figure, and table in Chapter 4. |
 | `results/thesis_results.json` | All results from the run, including per-seed values, paired tests, audit, weight sweep and rolling folds. |
 | `results/thesis_results_control.json` | Mechanism control experiment (Section 4.10). |
+| `results/thesis_results_bn_ablation.json` | Batch normalisation ablation (Section 4.4, supplementary). |
 | `figures_and_tables/` | Figures (PNG) and tables (CSV) exported by the notebook. |
 | `models/` | Saved weights for Options 1A and 1B on both splits (seed 42). |
 | `requirements.txt` | Package versions of the recorded run. |
@@ -26,6 +27,9 @@ The thesis tests whether a fraud-label constraint improves a dual-task GraphSAGE
 | `figures_and_tables/tables/table_main_random.csv` | Main results, random split |
 | `figures_and_tables/tables/table_paired_tests.csv` | Paired comparisons among models: mean difference, confidence interval, seed wins and tests |
 | `figures_and_tables/tables/table_pipeline_audit.csv` | Pipeline audit: apparent against true gain |
+| `figures_and_tables/tables/table_pipeline_audit_per_seed.csv` | Pipeline audit: per-seed values |
+| `figures_and_tables/tables/table_bn_ablation.csv` | Batch normalisation ablation: mean and SD over eight seeds |
+| `figures_and_tables/tables/table_bn_ablation_per_seed.csv` | Batch normalisation ablation: per-seed values |
 | `figures_and_tables/tables/table_mechanism.csv` | Constraint mechanism analysis |
 | `figures_and_tables/tables/table_mechanism_control.csv` | Mechanism control experiments |
 | `figures_and_tables/tables/table_lambda_temporal.csv` | Constraint weight sweep, temporal split |
@@ -58,7 +62,7 @@ The notebook writes the results JSON files, figures, tables, and model weights a
 
 ## Recorded environment
 
-Python 3.13.16, CUDA 13.0, Tesla T4 on Google Colab, torch 2.14.1+cu130, torch-geometric 2.6.1, scikit-learn 1.5.2, numpy 2.4.6, pandas 2.2.3, scipy 1.16.3. Deterministic algorithms were enabled. The run was exported on 2026-11-14.
+Python 3.13.16, CUDA 13.0, Tesla T4 on Google Colab, torch 2.14.1+cu130, torch-geometric 2.6.1, scikit-learn 1.5.2, numpy 2.4.6, pandas 2.2.3, scipy 1.16.3. Deterministic algorithms were enabled. The run was exported on 2026-11-29.
 
 ## Reproducibility notes
 
@@ -71,16 +75,16 @@ Python 3.13.16, CUDA 13.0, Tesla T4 on Google Colab, torch 2.14.1+cu130, torch-g
 
 | Model | F1 at validated threshold | Average precision | Link AUC |
 |---|---|---|---|
-| Node-only | 0.5246 | 0.4564 | none |
+| Node-only | 0.5246 | 0.4564 | n/a |
 | Option 1A | 0.5341 | 0.5305 | 0.6966 |
 | Option 1B | 0.6082 | 0.6481 | 0.6123 |
-| Random forest | 0.8008 | 0.7861 | none |
+| Random forest | 0.8008 | 0.7861 | n/a |
 
 Option 1B beats Option 1A in all eight seeds on all three performance metrics, at a cost of 0.084 in link AUC. The gain is concentrated before step 43, and under the random split, the constraint does not help. A random forest on the same features beats every graph model. Full details are in Chapter 4 of the thesis and in `results/`.
 
 ## Licence
 
-The code, including the notebook, is released under the MIT Licence (see `LICENSE`). The results, tables, figures and saved model weights (`results/`, `figures_and_tables/`, `models/`) are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The Elliptic dataset is not covered by either licence and remains subject to its own terms.
+The code, including the notebook, is released under the MIT Licence (see `LICENSE`). The results, tables, figures and saved model weights (`results/`, `figures_and_tables/`, `models/`) are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The Elliptic dataset is not covered by either licence and remains subject to its own terms. None of the released files contain Elliptic data rows. The saved model weights were trained on the Elliptic Data Set, so anyone reusing them should check that their use is permitted under the dataset's CC BY-NC-ND 4.0 terms.
 
 ## Citation
 

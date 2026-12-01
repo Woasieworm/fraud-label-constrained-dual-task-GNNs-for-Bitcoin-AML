@@ -1,0 +1,7 @@
+Model,Scored on,F1 @0.5,F1 @validated,Average precision
+No batch norm (this notebook),Full graph,0.5061 ± 0.0216,0.5246 ± 0.0167,0.4564 ± 0.0513
+No batch norm (this notebook),Test-period graph only,0.5061 ± 0.0216,0.5246 ± 0.0167,0.4564 ± 0.0513
+"Batch norm, statistics from all nodes",Full graph,0.4166 ± 0.0228,0.4845 ± 0.0413,0.4796 ± 0.0619
+"Batch norm, statistics from all nodes",Test-period graph only,0.4166 ± 0.0228,0.4845 ± 0.0413,0.4796 ± 0.0619
+"Batch norm, statistics from training period only",Full graph,0.4743 ± 0.0166,0.5183 ± 0.0262,0.5245 ± 0.0252
+"Batch norm, statistics from training period only",Test-period graph only,0.4743 ± 0.0166,0.5183 ± 0.0262,0.5245 ± 0.0252

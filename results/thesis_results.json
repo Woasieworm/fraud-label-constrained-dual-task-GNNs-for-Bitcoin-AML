@@ -64,7 +64,7 @@
       "torch-geometric": "2.6.1"
     },
     "deterministic_algorithms": true,
-    "export_timestamp_utc": "2026-11-14T02:50:19.879289Z"
+    "export_timestamp_utc": "2026-11-29T18:48:35.608698Z"
   },
   "multi_seed_robustness": {
     "option_1a": {
@@ -3330,7 +3330,7 @@
       "Finding": "Whether added class separation produces the F1 gain",
       "Reason (offered)": "Hypothesis: the node head reads the same embedding, so more separation should mean better classification.",
       "Proof (numbers)": "Per-seed Spearman correlation between added test-node separation and added F1 (temporal): rho +0.12, p 0.779, n = 8. Over all 40 lambda-by-seed runs: separation against F1 rho +0.23 (p 0.146), and within a fixed lambda rho -0.17 (p 0.305). Random split: separation difference +0.129, F1 @0.5 difference -0.021.",
-      "Where to find it": "fig_mechanism (c), (d); fig_dose_response; table_dose_response",
+      "Where to find it": "fig_mechanism (c); fig_dose_response; table_dose_response",
       "Strength of evidence": "Not supported by these data: across the eight seeds the added separation does not track the added F1 (rho +0.12, p 0.78); on the random split test-node separation rises (+0.129) while F1 at 0.5 does not (-0.021); within a fixed lambda, seeds with more separation do not score higher (rho -0.17, p 0.31). Separation rises with the constraint, but these data do not show it is the cause of the F1 gain."
     },
     {
@@ -3344,7 +3344,7 @@
       "Finding": "Effect of the constraint under a random split",
       "Reason (offered)": "Hypothesis: when training and test data match there is little to gain, and the penalty also lowers scores for real illicit-licit edges.",
       "Proof (numbers)": "F1 @0.5: -0.021 (95% CI -0.033 to -0.008), higher in 1/8 seeds. F1 @validated: +0.004 (95% CI -0.006 to +0.014), higher in 4/8 seeds. Average precision: +0.006 (95% CI +0.002 to +0.010), higher in 7/8 seeds. 1A test-node silhouette: temporal -0.067, random 0.056.",
-      "Where to find it": "table_paired_tests; fig_mechanism (d)",
+      "Where to find it": "table_paired_tests; fig_paired_seeds",
       "Strength of evidence": "Measured. At the default threshold F1 is lower, at the validated threshold not different, and average precision is higher. The explanation is a hypothesis."
     },
     {
@@ -3364,7 +3364,7 @@
     {
       "Finding": "No future information can reach training through message passing",
       "Reason (offered)": "Every edge joins two nodes in the same time step, so adding test-period edges cannot change the neighbourhood of a training node.",
-      "Proof (numbers)": "100.0000% of edges lie inside one time step. Strict and transductive temporal training give identical results in the multi-seed ablation, and agree to about 1e-14 in double precision (archive notebook).",
+      "Proof (numbers)": "100.0000% of edges lie inside one time step. Strict and transductive temporal training give identical results in the multi-seed ablation.",
       "Where to find it": "fig_dataset_structure; multi-seed ablation section",
       "Strength of evidence": "Structural fact plus numerical check"
     },
