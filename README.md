@@ -88,7 +88,7 @@ The code, including the notebook, is released under the MIT Licence (see `LICENS
 
 ## Citation
 
-Adjei, G. W. (2026). Fraud-label constrained dual-task graph neural networks for Bitcoin anti-money laundering: code and results (v1.0.1). Zenodo. https://doi.org/10.5281/zenodo.24356225
+Adjei, G. W. (2026). Fraud-label constrained dual-task graph neural networks for Bitcoin anti-money laundering: code and results (v1.0.2). Zenodo. https://doi.org/10.5281/zenodo.24725725
 
 ## References
 
