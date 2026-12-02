@@ -66,8 +66,8 @@ Python 3.13.16, CUDA 13.0, Tesla T4 on Google Colab, torch 2.14.1+cu130, torch-g
 
 ## Reproducibility notes
 
-- Training in single precision on a GPU is numerically sensitive. Results are exactly reproducible only on the same hardware and software. Two full runs of the notebook agreed to four decimals, with two exceptions. The audit variants "flaws 1 and 2 only" and "all five except flaw 1" did not train steadily, so their size differed between runs and only their direction agreed. The logistic regression values moved in the third decimal.
-- The numbers in Chapter 4 come from the second full run.
+- Training in single precision on a GPU is numerically sensitive. Results are exactly reproducible only on the same hardware and software. Two full runs of the notebook on the same GPU gave identical results in every table, including the pipeline audit variants and logistic regression. They differ only in run times and in figure layout. The second run adds the batch normalisation ablation.
+- The numbers in Chapter 4 come from the second full run, which is the run recorded in this repository.
 - The data split is fixed. The eight seeds (42, 1042, 2042, 3042, 4042, 5042, 6042, 7042) change initialisation and dropout only.
 - The attention-encoder (GAT) check did not train, so it is inconclusive and supports no claim.
 
